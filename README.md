@@ -1,70 +1,135 @@
-# Getting Started with Create React App
+# 🎬 CineHub - Lista de Filmes com TMDb e Banco SQLite
+---
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 📖 SOBRE O PROJETO
+O **CineHub** é uma aplicação desenvolvida em **React + Node.js (Express)** que permite:
+- 🔍 Pesquisar filmes usando a API do **The Movie Database (TMDb)**
+- ⭐ Adicionar e remover filmes da **lista de favoritos**
+- 🧾 Visualizar detalhes e notas (rating)
+- 🔗 Compartilhar a lista de filmes favoritos via link
+- 💾 Armazenar dados localmente em um **banco SQLite**
 
-## Available Scripts
+> 💡 Projeto desenvolvido para avaliação técnica da empresa **Verzel**, cumprindo os requisitos de Front-End e Back-End.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🧩 ARQUITETURA DO PROJETO
+```
+cinehub/
+│
+├── public/                 -> Arquivos estáticos do React
+├── src/                    -> Código-fonte do front-end
+│   ├── components/         -> Componentes reutilizáveis
+│   ├── context/            -> Context API para gerenciamento de favoritos
+│   ├── pages/              -> Páginas principais (Home, Favorites, Details)
+│   └── services/           -> Comunicação com a API TMDb
+│
+├── server/                 -> Back-end com Express + SQLite
+│   ├── controllers/        -> Lógica de controle (CRUD)
+│   ├── db/                 -> Conexão e criação do banco de dados
+│   ├── routes/             -> Rotas da API
+│   └── index.js            -> Ponto de entrada do servidor
+│
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🚀 TECNOLOGIAS UTILIZADAS
+### ⚛️ FRONT-END
+- React  
+- React Router DOM  
+- Context API  
+- CSS3 + Inline Styles  
+- Axios / Fetch  
 
-### `npm test`
+### ⚙️ BACK-END
+- Node.js  
+- Express  
+- SQLite3  
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 💾 BANCO DE DADOS
+- SQLite (persistência local dos filmes favoritos)
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## ⚙️ INSTALAÇÃO E EXECUÇÃO
+### 1️⃣ CLONAR O REPOSITÓRIO
+```
+git clone https://github.com/MarcoAntonioConceicao/cinehub.git
+cd cinehub
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 2️⃣ INSTALAR DEPENDÊNCIAS
+```
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 3️⃣ EXECUTAR O SERVIDOR (BACK-END)
+```
+node server/index.js
+```
+✅ Servidor disponível em: [http://localhost:5000](http://localhost:5000)
 
-### `npm run eject`
+### 4️⃣ EXECUTAR O FRONT-END (REACT)
+```
+npm start
+```
+✅ Aplicação disponível em: [http://localhost:3000](http://localhost:3000)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🌐 ROTAS DA API
+| Método | Rota | Descrição |
+|:------:|:------|:-----------|
+| **GET** | `/api/favorites` | Retorna todos os filmes favoritos |
+| **POST** | `/api/favorites` | Adiciona um novo filme |
+| **DELETE** | `/api/favorites/:id` | Remove um filme pelo ID |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 💾 ESTRUTURA DO BANCO DE DADOS
+O banco é criado automaticamente ao iniciar o servidor.  
+Tabela: **favorites**
 
-## Learn More
+| Campo | Tipo | Descrição |
+|:------|:------|:-----------|
+| id | INTEGER | ID do filme (chave primária) |
+| title | TEXT | Título do filme |
+| poster_path | TEXT | Caminho do pôster |
+| vote_average | REAL | Nota TMDb |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🔗 LÓGICA DE COMPARTILHAMENTO
+O botão **"Compartilhar Favoritos"** gera um link com os IDs dos filmes salvos.  
+Exemplo:
+```
+https://cinehub.vercel.app/?favorites=550,680,603
+```
+O link pode ser enviado para outro usuário, que poderá visualizar os mesmos filmes.
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🌈 MELHORIAS FUTURAS
+- [ ] Sistema de login (autenticação de usuário)  
+- [ ] Deploy completo do backend (Render ou Railway)  
+- [ ] Design refinado com artes do Photoshop (**CineHub Visual**)  
+- [ ] Adição de trailers e sinopses detalhadas  
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 👨‍💻 AUTOR
+**Marco Antônio da Conceição**  
+📧 [conceicao.marco@edu.univali.br](mailto:conceicao.marco@edu.univali.br)  
+💼 [LinkedIn](https://www.linkedin.com/in/marcoantonioconceicao)  
+💻 [GitHub](https://github.com/MarcoAntonioConceicao)
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 🏁 LICENÇA
+Este projeto é de uso acadêmico e foi desenvolvido com fins educacionais e demonstrativos.  
+Desenvolvido com ❤️ por **Marco Antônio** — Projeto Técnico **Verzel 2025**
