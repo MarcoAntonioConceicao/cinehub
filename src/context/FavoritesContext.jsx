@@ -1,39 +1,40 @@
-// src/context/FavoritesContext.jsx
-import React, { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 
 const FavoritesContext = createContext();
 
-export const FavoritesProvider = ({ children }) => {
+export function FavoritesProvider({ children }) {
   const [favorites, setFavorites] = useState([]);
 
   useEffect(() => {
-    const stored = JSON.parse(localStorage.getItem("favorites")) || [];
-    setFavorites(stored);
+    fetch("http://localhost:5000/api/favorites")
+      .then(res => res.json())
+      .then(setFavorites)
+      .catch(console.error);
   }, []);
 
-  useEffect(() => {
-    localStorage.setItem("favorites", JSON.stringify(favorites));
-  }, [favorites]);
-
-  const addFavorite = (movie) => {
-    if (!favorites.find((fav) => fav.id === movie.id)) {
-      setFavorites([...favorites, movie]);
-    }
+  const addFavorite = async (movie) => {
+    await fetch("http://localhost:5000/api/favorites", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(movie)
+    });
+    setFavorites([...favorites, movie]);
   };
 
-  const removeFavorite = (id) => {
-    setFavorites(favorites.filter((fav) => fav.id !== id));
+  const removeFavorite = async (id) => {
+    await fetch(`http://localhost:5000/api/favorites/${id}`, { method: "DELETE" });
+    setFavorites(favorites.filter(fav => fav.id !== id));
   };
 
-  const isFavorite = (id) => favorites.some((fav) => fav.id === id);
-
-  const value = { favorites, addFavorite, removeFavorite, isFavorite };
+  const isFavorite = (id) => favorites.some(fav => fav.id === id);
 
   return (
-    <FavoritesContext.Provider value={value}>
+    <FavoritesContext.Provider value={{ favorites, addFavorite, removeFavorite, isFavorite }}>
       {children}
     </FavoritesContext.Provider>
   );
-};
+}
 
-export const useFavorites = () => useContext(FavoritesContext);
+export function useFavorites() {
+  return useContext(FavoritesContext);
+}
