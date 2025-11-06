@@ -1,0 +1,89 @@
+.search-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 650px;
+  z-index: 6;
+}
+
+.search-box form {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background-color: transparent;
+  border: 2px solid #ffffff;
+  border-radius: 50px;
+  padding: 4px 8px;
+  height: 52px;
+  box-sizing: border-box;
+}
+
+/* Campo de texto */
+.search-box input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 1rem;
+  padding: 10px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.search-box input::placeholder {
+  color: #ccc;
+}
+
+/* Botão */
+.search-box button {
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 16px; 
+  transition: transform 0.2s ease;
+}
+
+.search-box button img {
+  width: 100px;
+  height: auto;
+  border-radius: 25px;
+}
+
+.search-box button:hover {
+  transform: scale(1.05);
+}
+
+.search-status,
+.search-error {
+  text-align: center;
+  font-size: 1rem;
+  margin-top: 8px;
+}
+
+.search-status {
+  color: #aaa;
+}
+
+.search-error {
+  color: #ff6b6b;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .search-box form {
+    width: 85%;
+  }
+
+  .search-box button img {
+    width: 80px;
+  }
+
+  .search-box button {
+    margin-left: 10px;
+  }
+}

@@ -1,0 +1,115 @@
+.favorites-container {
+  position: relative;
+  min-height: 100vh;
+  background-color: #0a1428;
+  overflow-x: hidden;
+  color: white;
+  font-family: "Gilroy", sans-serif;
+}
+
+/* ===== Fundo Azul ===== */
+.favorites-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.95;
+  z-index: 1;
+  pointer-events: none; 
+}
+
+/* ===== TOPO (Logo + Share) ===== */
+.favorites-topbar {
+  position: relative; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px; /* espaço entre logo e botão */
+  padding-top: 4rem;
+  z-index: 10;
+}
+
+/* ===== Logo ===== */
+.favorites-logo {
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.favorites-logo img {
+  width: 90px;
+}
+
+.favorites-logo:hover {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+/* ===== Botão SHARE ===== */
+.share-top-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.share-top-btn img {
+  width: 180px;
+  height: auto;
+}
+
+.share-top-btn:hover {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+/* ===== Conteúdo ===== */
+.favorites-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding-top: 2rem; 
+  padding-bottom: 6%;
+}
+
+.favorites-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.movie-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 1rem;
+}
+
+.favorites-empty {
+  margin-top: 3rem;
+  font-size: 1.1rem;
+  color: #ccc;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 768px) {
+  .favorites-topbar {
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 2rem;
+  }
+
+  .favorites-logo img {
+    width: 70px;
+  }
+
+  .share-top-btn img {
+    width: 130px;
+  }
+
+  .favorites-content {
+    padding-top: 28%;
+  }
+}

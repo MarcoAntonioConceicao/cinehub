@@ -1,23 +1,20 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
-import Home from "./pages/Home";
-import Details from "./pages/Details";
-import Favorites from "./pages/Favorites";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home/Home";
+import Details from "./pages/Details/Details";
+import Favorites from "./pages/Favorites/Favorites";
+import SharedFavorites from "./pages/SharedFavorites/SharedFavorites"; 
 import { FavoritesProvider } from "./context/FavoritesContext";
 
 function App() {
   return (
     <FavoritesProvider>
       <Router>
-        <nav style={{ textAlign: "center", margin: "1rem" }}>
-          <Link to="/" style={{ margin: "0 1rem" }}>🏠 Início</Link>
-          <Link to="/favorites" style={{ margin: "0 1rem" }}>⭐ Favoritos</Link>
-        </nav>
-
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/details/:id" element={<Details />} />
           <Route path="/favorites" element={<Favorites />} />
+          <Route path="/shared/:ids" element={<SharedFavorites />} /> 
         </Routes>
       </Router>
     </FavoritesProvider>

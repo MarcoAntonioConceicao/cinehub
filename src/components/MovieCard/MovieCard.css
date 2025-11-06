@@ -1,0 +1,107 @@
+.movie-card {
+  width: 240px;
+  background-color: transparent;
+  border: 3px solid transparent;
+  border-radius: 20px;
+  padding: 12px;
+  color: white;
+  text-align: center;
+  font-family: "Gilroy", sans-serif;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.05);
+  min-height: 460px; 
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; 
+  align-items: center;
+  overflow: visible; 
+}
+
+.movie-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 16px rgba(255, 65, 54, 0.4);
+  border-color: #ff453a;
+}
+
+.movie-poster {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.movie-title {
+  font-size: 1rem;
+  margin-top: 10px;
+  font-weight: bold;
+  min-height: 40px; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.movie-year {
+  font-size: 0.9rem;
+  color: #ccc;
+  margin-bottom: 6px;
+}
+
+.movie-rating {
+  font-size: 0.95rem;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.movie-rating img {
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);
+}
+
+.movie-card .favorite-btn {
+  position: absolute;
+  bottom: 5px;
+  right: 210px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+  z-index: 5;
+}
+
+
+.favorite-btn:hover {
+  transform: scale(1.1);
+}
+
+.favorite-btn img {
+  width: 28px;
+  height: 32px;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 768px) {
+  .movie-card {
+    width: 180px;
+    padding: 10px;
+    min-height: 380px; 
+  }
+
+  .movie-title {
+    font-size: 0.9rem;
+    min-height: 32px;
+  }
+
+  .movie-year {
+    font-size: 0.8rem;
+  }
+
+  .favorite-btn img {
+    width: 24px;
+    height: 24px;
+  }
+  
+}
