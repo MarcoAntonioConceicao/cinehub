@@ -1,5 +1,6 @@
 # 🎬 CineHub - Plataforma de Filmes com TMDb e SQLite
 
+---
 
 ## 📖 SOBRE O PROJETO
 
@@ -10,33 +11,49 @@ Com o CineHub, você pode:
 - 🔍 Pesquisar filmes e visualizar informações detalhadas  
 - 💖 Adicionar e remover favoritos com transições animadas  
 - 🔗 Compartilhar listas personalizadas por link  
-- 🌈 Navegar por uma interface estilizada e responsiva
+- 🌈 Navegar por uma interface estilizada e responsiva  
 
-> 💡 Projeto desenvolvido para avaliação técnica da empresa **Verzel**, cumprindo requisitos de Front-End e Back-End.
+> 💡 Projeto desenvolvido para avaliação técnica da empresa **Verzel**, cumprindo os requisitos de Front-End e Back-End.
 
 ---
 
 ## 🖼️ VISUAL DO PROJETO
 
-### 🏠 Página Inicial
+### 🏠 Página Inicial  
 ![Home CineHub](./screenshots/home.png)
 
-### 🎞️ Página de Pesquisa
+### 🎞️ Página de Pesquisa  
 ![Pesquisa CineHub](./screenshots/cards.png)
 
-### ⭐ Página de Favoritos
+### ⭐ Página de Favoritos  
 ![Favoritos CineHub](./screenshots/favoritos.png)
 
-### 🔗 Compartilhamento de Lista
+### 🔗 Compartilhamento de Lista  
 ![Compartilhamento CineHub](./screenshots/compartilhar.png)
 
-### 🎞️ Página de Detalhes do Filme
+### 🎞️ Página de Detalhes do Filme  
 ![Detalhes CineHub](./screenshots/detalhes.png)
 
+---
+
+## 🌍 DEPLOY E ACESSO AO PROJETO
+
+### 🖥️ Aplicação Online
+🔹 **Front-End (Vercel):**  
+👉 [https://cinehub-wine.vercel.app](https://cinehub-wine.vercel.app)
+
+🔹 **Back-End (Render):**  
+👉 [https://cinehub-toqs.onrender.com/api/favorites](https://cinehub-toqs.onrender.com/api/favorites)
+
+> ⚠️ **Nota Importante:** O backend está hospedado no plano gratuito do Render.  
+> Após 15 minutos de inatividade, o servidor entra em modo *sleep* e a primeira requisição pode levar até **30 segundos** para responder.  
+> Depois disso, o sistema funciona normalmente.  
+> O banco de dados SQLite é persistente enquanto o serviço permanecer ativo.
 
 ---
 
 ## 🧩 ARQUITETURA DO PROJETO
+
 ```
 cinehub/
 │
@@ -53,6 +70,7 @@ cinehub/
 │   ├── routes/             -> Rotas da API
 │   └── index.js            -> Ponto de entrada do servidor
 │
+├── screenshots/            -> Capturas de tela do projeto
 ├── .gitignore
 ├── package.json
 ├── package-lock.json
@@ -143,31 +161,32 @@ Tabela: **favorites**
 O botão **"Compartilhar Favoritos"** gera um link com os IDs dos filmes salvos.  
 Exemplo:
 ```
-https://cinehub.vercel.app/shared/550,680,603
+https://cinehub-wine.vercel.app/shared/550,680,603
 ```
 Esse link abre uma página de visualização compartilhada onde o usuário pode ver os filmes, mas **não alterar os favoritos**.
 
 ---
 
-## 🖥️ DEPLOY
-- 🌐 Front-End (Vercel): [https://cinehub.vercel.app](https://cinehub.vercel.app)
-- ⚙️ Back-End (Render): *(em breve)*
-
----
 
 ## 🚧 PRÓXIMAS VERSÕES
 - [ ] Login com autenticação JWT  
 - [ ] Integração com trailers (YouTube API)  
 - [ ] Modo escuro / claro automático  
 - [ ] Histórico de filmes assistidos  
-- [ ] Deploy completo do back-end
+- [ ] Deploy completo do back-end  
 
 ---
 
 ## 👨‍💻 AUTOR
-Desenvolvido com ❤️ por **Marco Antônio da Conceição**  
+Desenvolvido com ❤️ por **Marco Antônio da Conceição**
 
 📧 [conceicao.marco@edu.univali.br](mailto:conceicao.marco@edu.univali.br)  
 💼 [LinkedIn](https://www.linkedin.com/in/marcoantonioconceicao)  
 💻 [GitHub](https://github.com/MarcoAntonioConceicao)  
 🎨 Design e Front-End criados manualmente.
+
+---
+
+## 🏁 LICENÇA
+Este projeto é de uso acadêmico e demonstrativo, desenvolvido para fins educacionais.  
+© 2025 Marco Antônio da Conceição. Todos os direitos reservados.
