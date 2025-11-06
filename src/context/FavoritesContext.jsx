@@ -5,31 +5,40 @@ const FavoritesContext = createContext();
 export function FavoritesProvider({ children }) {
   const [favorites, setFavorites] = useState([]);
 
+  // ✅ URL do backend hospedado no Render
+  const API_URL = "https://cinehub-toqs.onrender.com/api/favorites";
+
+  // Carrega os favoritos ao iniciar
   useEffect(() => {
-    fetch("http://localhost:5000/api/favorites")
+    fetch(API_URL)
       .then(res => res.json())
       .then(setFavorites)
       .catch(console.error);
   }, []);
 
+  // Adiciona favorito no backend
   const addFavorite = async (movie) => {
-    await fetch("http://localhost:5000/api/favorites", {
+    await fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(movie)
+      body: JSON.stringify(movie),
     });
     setFavorites([...favorites, movie]);
   };
 
+  // Remove favorito no backend
   const removeFavorite = async (id) => {
-    await fetch(`http://localhost:5000/api/favorites/${id}`, { method: "DELETE" });
+    await fetch(`${API_URL}/${id}`, { method: "DELETE" });
     setFavorites(favorites.filter(fav => fav.id !== id));
   };
 
+  // Verifica se um filme é favorito
   const isFavorite = (id) => favorites.some(fav => fav.id === id);
 
   return (
-    <FavoritesContext.Provider value={{ favorites, addFavorite, removeFavorite, isFavorite }}>
+    <FavoritesContext.Provider
+      value={{ favorites, addFavorite, removeFavorite, isFavorite }}
+    >
       {children}
     </FavoritesContext.Provider>
   );
