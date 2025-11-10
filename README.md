@@ -18,6 +18,8 @@ Com o CineHub, você pode:
 ---
 
 ## 🖼️ VISUAL DO PROJETO
+⚠️ AS LOGOS AJUDAM NA NAVEGAÇÃO E VOLTAR AO MENU 
+⚠️ QUANDO ESTIVER FAVORITADO E SALVO NO BANCO O INGRESSO MUDARÁ DA COR BRANCA PARA A SALMÃO 
 
 ### 🏠 Página Inicial  
 ![Home CineHub](./screenshots/home.png)
